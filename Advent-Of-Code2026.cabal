@@ -1,0 +1,39 @@
+cabal-version:      3.0
+name:               Advent-Of-Code2026
+version:            0.1.0.0
+-- synopsis:
+-- description:
+license:            MIT
+license-file:       LICENSE
+author:             Amir
+maintainer:         .
+-- copyright:
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+-- extra-source-files:
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:  AoCPrelude,
+                      Day1
+    build-depends:    containers ^>=0.6.7,
+                      string-interpolate ^>=0.3.4.0,
+                      base,
+                      string-qq,
+                      yoda,
+                      flow
+    hs-source-dirs:   src
+    default-language: Haskell2010
+
+executable Advent-Of-Code2026
+    import:           warnings
+    main-is:          Main.hs
+    -- other-modules:
+    -- other-extensions:
+    build-depends:    base ^>=4.18.3.0,
+                      Advent-Of-Code2026
+    hs-source-dirs:   app
+    default-language: Haskell2010
