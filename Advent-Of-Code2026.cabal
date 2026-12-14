@@ -18,13 +18,15 @@ common warnings
 library
     import:           warnings
     exposed-modules:  AoCPrelude,
-                      Day1
+                      Day1,
+                      Day2
     build-depends:    containers ^>=0.6.7,
                       string-interpolate ^>=0.3.4.0,
                       base,
                       string-qq,
                       yoda,
-                      flow
+                      flow,
+                      mtl
     hs-source-dirs:   src
     default-language: Haskell2010
 

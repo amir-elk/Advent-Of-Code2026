@@ -9,25 +9,30 @@ module AoCPrelude (
   module Flow,
   parseInput, digit, int, intSigned, integral,
   everyLine, manyIgnoreWhitespace, tok, delim, delim',
+  fromMaybe,
   whitespace, spaces, newlineP,
   -- module Text.Pretty.Simple,
-  void,
+  void, when,
   -- Misc
   applyN, applyAll, applyNScan,
   scanUntilNothing,
   within, betweenOrd, firstJusts,
-  converge
+  converge,
+  fromListWith, toList, Map, size,
+  module Control.Monad.State,
   ) where
 
 import Data.List
 import Data.String.Interpolate ( i )
 import Data.String.QQ (s)
 import Text.Yoda
-import Control.Monad (void)
-import Data.Maybe ( fromJust )
+import Control.Monad (void, when)
+import Data.Maybe ( fromMaybe, fromJust )
 import Data.Foldable ( msum )
 import Data.Char ( isDigit, isSpace )
 import Flow
+import Data.Map ( fromListWith, toList, Map, size )
+import Control.Monad.State
 
 -- Renaming `i` QuasiQuoter to `multi` to avoid name conflicts
 multi = s
@@ -48,10 +53,10 @@ manyIgnoreWhitespace :: Parser a -> Parser [a]
 manyIgnoreWhitespace parser = many (parser <* (whitespace <|> eof))
 
 whitespace :: Parser ()
-whitespace = () <$ many (satisfy isSpace)
+whitespace = void (many (satisfy isSpace))
 
 spaces :: Parser ()
-spaces = () <$ many (char ' ')
+spaces = void (many (char ' '))
 
 int :: Parser Int
 int = read <$> some digit
@@ -74,8 +79,7 @@ tok :: String -> Parser ()
 tok str = whitespace *> string str *> whitespace
 
 delim :: Parser a -> String -> Parser c -> Parser [a]
-delim elementP delimiter terminatorP
-  = delim' (pure ()) elementP (tok delimiter) terminatorP
+delim elementP delimiter = delim' (pure ()) elementP (tok delimiter)
 
 -- >>> parse (delim digit "," eof) "4,5"
 -- [("45","")]

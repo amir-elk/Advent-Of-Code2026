@@ -1,8 +1,8 @@
+{- HLINT ignore "Use tuple-section" -}
 module Day1 where
 
-import AoCPrelude ( runDay, sortBy )
-import Data.Map ( fromListWith, toList )
-import Flow ( (.>) )
+import AoCPrelude ( runDay, sortBy, fromListWith, toList, (.>) )
+
 
 egInput :: String
 egInput = "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76"
