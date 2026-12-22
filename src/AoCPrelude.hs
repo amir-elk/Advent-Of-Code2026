@@ -9,10 +9,10 @@ module AoCPrelude (
   module Flow,
   parseInput, digit, int, intSigned, integral,
   everyLine, manyIgnoreWhitespace, tok, delim, delim',
-  fromMaybe,
+  fromMaybe, isJust,
   whitespace, spaces, newlineP,
   -- module Text.Pretty.Simple,
-  void, when,
+  void, when, guard,
   -- Misc
   applyN, applyAll, applyNScan,
   scanUntilNothing,
@@ -26,8 +26,8 @@ import Data.List
 import Data.String.Interpolate ( i )
 import Data.String.QQ (s)
 import Text.Yoda
-import Control.Monad (void, when)
-import Data.Maybe ( fromMaybe, fromJust )
+import Control.Monad (void, when, guard)
+import Data.Maybe ( fromMaybe, fromJust, isJust )
 import Data.Foldable ( msum )
 import Data.Char ( isDigit, isSpace )
 import Flow
